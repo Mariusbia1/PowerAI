@@ -1,0 +1,209 @@
+import { useEffect, useState } from 'react'
+import AOS from 'aos'
+import 'aos/dist/aos.css'
+import { ArrowUpRight, Sparkles, CheckCircle2, PlayCircle } from 'lucide-react'
+import { Navbar } from './components/Navbar'
+import { PowerPointLiveStage } from './components/PowerPointLiveStage'
+import { BeforeAfterSection } from './components/BeforeAfterSection'
+import { MechanismSection } from './components/MechanismSection'
+import { ResultsSection } from './components/ResultsSection'
+import { VisualProofSection } from './components/VisualProofSection'
+import { OfferAndFaqSection } from './components/OfferAndFaqSection'
+import { CheckoutModal } from './components/CheckoutModal'
+
+export function App() {
+  const [checkoutOpen, setCheckoutOpen] = useState(false)
+  const [showMobileBar, setShowMobileBar] = useState(false)
+
+  useEffect(() => {
+    AOS.init({
+      duration: 750,
+      easing: 'ease-out-cubic',
+      once: true,
+      offset: 60,
+    })
+  }, [])
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowMobileBar(window.scrollY > 520)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  const openCheckout = () => setCheckoutOpen(true)
+
+  return (
+    <div className="min-h-screen overflow-x-clip bg-[#F8F7F4] text-[#0F172A]">
+      {/* Architectural Floating Pill Header */}
+      <Navbar onOpenCheckout={openCheckout} />
+
+      <main id="top">
+        {/* SECTION 1: ACCROCHE (HERO) */}
+        <section className="bg-editorial-grid relative overflow-hidden bg-[#090B10] pt-28 pb-20 text-white sm:pt-36 sm:pb-28 lg:pt-40 lg:pb-32">
+          {/* Studio atmospheric spotlights */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-28 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-[#D94A27]/22 blur-[140px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-0 bottom-0 h-80 w-80 rounded-full bg-amber-500/10 blur-[120px]"
+          />
+
+          <div className="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-3xl text-center">
+              {/* Instant above-the-fold clarity: AI directly inside PowerPoint */}
+              <div
+                data-aos="fade-down"
+                className="inline-flex items-center gap-2 rounded-full border border-[#F06D4F]/35 bg-[#D94A27]/15 px-3.5 py-1.5 text-[11px] font-semibold text-amber-200 backdrop-blur-md sm:px-4 sm:text-xs"
+              >
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#F06D4F]" />
+                <span>Une IA utilisée directement dans votre interface PowerPoint</span>
+              </div>
+
+              {/* Central promise readable in < 5 seconds */}
+              <h1
+                data-aos="fade-up"
+                data-aos-delay="60"
+                className="font-display mt-6 text-[2.15rem] leading-[1.08] font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.85rem]"
+              >
+                Créez des PowerPoint{' '}
+                <span className="bg-gradient-to-r from-[#F06D4F] via-amber-300 to-[#F06D4F] bg-clip-text text-transparent">
+                  ultra-dynamiques
+                </span>{' '}
+                avec des images vivantes.
+              </h1>
+
+              <p
+                data-aos="fade-up"
+                data-aos-delay="120"
+                className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-300 sm:mt-6 sm:text-lg"
+              >
+                Plus besoin de jongler entre plusieurs logiciels ni de passer des heures sur vos
+                diapositives. Exploitez une IA{' '}
+                <strong className="font-semibold text-white">
+                  directement dans votre interface PowerPoint
+                </strong>{' '}
+                pour donner vie à vos présentations et captiver votre audience dès la première
+                seconde.
+              </p>
+
+              {/* Primary & Secondary CTAs */}
+              <div
+                data-aos="fade-up"
+                data-aos-delay="170"
+                className="mt-8 flex flex-col items-center justify-center gap-3 sm:mt-9 sm:flex-row sm:gap-3.5"
+              >
+                <button
+                  type="button"
+                  onClick={openCheckout}
+                  className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#D94A27] to-[#EA653B] px-7 py-4 text-sm font-bold text-white shadow-[0_18px_45px_-12px_rgba(217,74,39,0.8)] ring-1 ring-white/15 transition hover:brightness-110 active:scale-[0.99] sm:w-auto sm:px-8 sm:text-base"
+                >
+                  <span>Je veux découvrir la méthode</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </button>
+
+                <a
+                  href="#apercus"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-6 py-4 text-sm font-semibold text-slate-200 backdrop-blur-md transition hover:bg-white/10 hover:text-white sm:w-auto"
+                >
+                  <PlayCircle className="h-4 w-4 text-amber-300" />
+                  <span>Voir les rendus en action</span>
+                </a>
+              </div>
+
+              {/* Refined Micro-Trust Row */}
+              <div
+                data-aos="fade-up"
+                data-aos-delay="220"
+                className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-400"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#F06D4F]" />
+                  100 % dans PowerPoint
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#F06D4F]" />
+                  Zéro compétence en graphisme
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#F06D4F]" />
+                  Accessible aux débutants
+                </span>
+              </div>
+            </div>
+
+            {/* Interactive Animated PowerPoint Stage */}
+            <div className="mt-12 sm:mt-16">
+              <PowerPointLiveStage onOpenCheckout={openCheckout} />
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 2: PROBLÈME & TENSION */}
+        <BeforeAfterSection />
+
+        {/* SECTION 3: MÉCANISME & CURIOSITÉ */}
+        <MechanismSection onOpenCheckout={openCheckout} />
+
+        {/* SECTION 4: RÉSULTATS ATTENDUS */}
+        <ResultsSection />
+
+        {/* SECTION 5: PREUVE VISUELLE */}
+        <VisualProofSection />
+
+        {/* SECTION 6: OFFRE & ACTION + FAQ */}
+        <OfferAndFaqSection onOpenCheckout={openCheckout} />
+      </main>
+
+      {/* Clean Footer */}
+      <footer className="border-t border-slate-200/80 bg-white py-10 pb-24 sm:pb-10">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-center text-xs text-slate-500 sm:flex-row sm:px-6 sm:text-left lg:px-8">
+          <div className="flex items-center gap-2 font-semibold text-slate-900">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#D94A27] text-[11px] font-extrabold text-white">
+              P
+            </span>
+            <span>PowerAI — Formation PowerPoint avec l’IA</span>
+          </div>
+          <p>
+            Créez des présentations PowerPoint ultra-dynamiques avec des images vivantes.
+          </p>
+          <p>© {new Date().getFullYear()} Tous droits réservés.</p>
+        </div>
+      </footer>
+
+      {/* Mobile Floating Bottom Conversion Bar */}
+      <div
+        className={`fixed inset-x-3 bottom-3 z-30 transition-all duration-300 sm:hidden ${
+          showMobileBar
+            ? 'translate-y-0 opacity-100'
+            : 'pointer-events-none translate-y-6 opacity-0'
+        }`}
+      >
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#0C0E14]/92 px-4 py-3 text-white shadow-[0_18px_45px_-10px_rgba(0,0,0,0.7)] backdrop-blur-xl">
+          <div className="min-w-0">
+            <p className="truncate font-display text-xs font-bold text-white">
+              PowerAI
+            </p>
+            <p className="text-[11px] text-amber-200">Accès immédiat • 49 €</p>
+          </div>
+          <button
+            type="button"
+            onClick={openCheckout}
+            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#D94A27] to-[#EA653B] px-4 py-2 text-xs font-bold text-white shadow-md"
+          >
+            <span>Découvrir</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Interactive End-to-End Checkout Modal */}
+      <CheckoutModal isOpen={checkoutOpen} onClose={() => setCheckoutOpen(false)} />
+    </div>
+  )
+}
+
+export default App
