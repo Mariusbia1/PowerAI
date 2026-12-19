@@ -73,10 +73,10 @@ export function App() {
               {/* Instant above-the-fold clarity: AI directly inside PowerPoint */}
               <div
                 data-aos="fade-down"
-                className="inline-flex items-center gap-2 rounded-full border border-[#F06D4F]/35 bg-[#D94A27]/15 px-3.5 py-1.5 text-[11px] font-semibold text-amber-200 backdrop-blur-md sm:px-4 sm:text-xs"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#F06D4F]/35 bg-[#D94A27]/15 px-3.5 py-1.5 text-[11px] font-semibold whitespace-nowrap text-amber-200 backdrop-blur-md sm:px-4 sm:text-xs"
               >
                 <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#F06D4F]" />
-                <span>Une IA utilisée directement dans votre interface PowerPoint</span>
+                <span>IA utilisée directement dans PowerPoint</span>
               </div>
 
               {/* Central promise readable in < 5 seconds */}
@@ -186,7 +186,18 @@ export function App() {
           <p>
             Créez des présentations PowerPoint ultra-dynamiques avec des images vivantes.
           </p>
-          <p>© {new Date().getFullYear()} Tous droits réservés.</p>
+          <p>
+            Réalisé par{' '}
+            <a
+              href="https://mariusbiaou.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#C2410C] underline decoration-[#D94A27]/35 underline-offset-4 transition hover:text-[#9A2E14] hover:decoration-[#9A2E14]"
+            >
+              Mermouz
+            </a>{' '}
+            • © {new Date().getFullYear()}
+          </p>
         </div>
       </footer>
 
@@ -205,13 +216,16 @@ export function App() {
           />
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="font-display text-lg font-extrabold tracking-tight text-white">
-                49 €
-              </span>
+              <div className="flex items-baseline gap-1 whitespace-nowrap">
+                <span className="font-display text-base font-extrabold tracking-tight text-white">
+                  25 000
+                </span>
+                <span className="text-[10px] font-bold text-[#F06D4F]">FCFA</span>
+              </div>
               <span className="h-4 w-px bg-white/15" />
               <div className="leading-tight">
                 <p className="text-[11px] font-bold text-white">PowerAI</p>
-                <p className="text-[10px] text-amber-200/90">Paiement unique</p>
+                <p className="text-[10px] text-amber-200/90">Accès à vie</p>
               </div>
             </div>
 
