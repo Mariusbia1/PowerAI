@@ -16,5 +16,6 @@ dist/
 .idea/
 *.log
 
-# Raw uncompressed source video (optimized copy is tracked as public/powerai-demo.mp4)
-public/lv_0_20261219155711.mp4
+# Raw uncompressed source videos (optimized copy is tracked as public/powerai-demo.mp4)
+public/lv_0_*.mp4
+.vercel
