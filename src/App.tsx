@@ -222,16 +222,12 @@ export function App() {
           />
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <div className="flex items-baseline gap-1 whitespace-nowrap">
-                <span className="font-display text-base font-extrabold tracking-tight text-white">
-                  25 000
-                </span>
-                <span className="text-[10px] font-bold text-[#F06D4F]">FCFA</span>
-              </div>
-              <span className="h-4 w-px bg-white/15" />
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#D94A27] to-amber-500 font-display text-xs font-extrabold text-white">
+                P
+              </span>
               <div className="leading-tight">
-                <p className="text-[11px] font-bold text-white">PowerAI</p>
-                <p className="text-[10px] text-amber-200/90">Accès à vie</p>
+                <p className="text-xs font-bold text-white">PowerAI</p>
+                <p className="text-[10px] text-amber-200/90">Accès immédiat</p>
               </div>
             </div>
 

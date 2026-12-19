@@ -1,6 +1,5 @@
 export const META_PIXEL_ID = '1512385756698986'
 export const SASPAY_CHECKOUT_URL = 'https://link.saspay.me/r2amgesqbly'
-export const OFFER_VALUE_XOF = 25000
 
 type FbqCommand = 'init' | 'track' | 'trackCustom'
 
@@ -26,8 +25,6 @@ export function trackViewContent(source = 'offer_section'): void {
     content_name: 'PowerAI',
     content_category: 'Formation PowerPoint',
     content_type: 'product',
-    value: OFFER_VALUE_XOF,
-    currency: 'XOF',
     source,
   })
 }
@@ -50,8 +47,6 @@ export function goToCheckout(source = 'cta'): void {
     content_name: 'PowerAI',
     content_category: 'Formation PowerPoint',
     content_type: 'product',
-    value: OFFER_VALUE_XOF,
-    currency: 'XOF',
     num_items: 1,
     source,
   })
