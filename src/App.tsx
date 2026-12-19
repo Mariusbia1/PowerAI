@@ -4,6 +4,7 @@ import 'aos/dist/aos.css'
 import { ArrowUpRight, Sparkles, CheckCircle2, PlayCircle } from 'lucide-react'
 import { Navbar } from './components/Navbar'
 import { PowerPointLiveStage } from './components/PowerPointLiveStage'
+import { VideoSection } from './components/VideoSection'
 import { BeforeAfterSection } from './components/BeforeAfterSection'
 import { MechanismSection } from './components/MechanismSection'
 import { ResultsSection } from './components/ResultsSection'
@@ -122,11 +123,11 @@ export function App() {
                 </button>
 
                 <a
-                  href="#apercus"
+                  href="#video"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-6 py-4 text-sm font-semibold text-slate-200 backdrop-blur-md transition hover:bg-white/10 hover:text-white sm:w-auto"
                 >
                   <PlayCircle className="h-4 w-4 text-amber-300" />
-                  <span>Voir les rendus en action</span>
+                  <span>Regarder la vidéo</span>
                 </a>
               </div>
 
@@ -157,6 +158,9 @@ export function App() {
             </div>
           </div>
         </section>
+
+        {/* SECTION 1B: PRÉSENTATION VIDÉO */}
+        <VideoSection onOpenCheckout={openCheckout} />
 
         {/* SECTION 2: PROBLÈME & TENSION */}
         <BeforeAfterSection />
