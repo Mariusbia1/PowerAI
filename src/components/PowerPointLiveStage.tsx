@@ -270,7 +270,7 @@ export function PowerPointLiveStage({ onOpenCheckout }: PowerPointLiveStageProps
 
               <div className="hidden items-center gap-2 text-xs text-slate-400 lg:flex">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#F06D4F]" />
-                <span>Rendu PowerPoint final avec images vivantes — aucun logiciel externe</span>
+                <span>Rendu PowerPoint final avec images vivantes, sans logiciel externe</span>
               </div>
 
               <div className="flex shrink-0 items-center gap-1.5">

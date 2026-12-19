@@ -69,7 +69,7 @@ export function MechanismSection({ onOpenCheckout }: MechanismSectionProps) {
             <p className="mt-4 text-base leading-relaxed text-slate-400">
               En réalité, une approche encore très peu connue permet d’activer cette IA{' '}
               <strong className="font-semibold text-white">sans jamais quitter PowerPoint</strong>.
-              Vos présentations prennent vie directement sous vos yeux — au point que votre audience
+              Vos présentations prennent vie directement sous vos yeux, au point que votre audience
               vous demandera systématiquement :{' '}
               <em className="text-amber-200">« Comment avez-vous réussi à faire ça dans PowerPoint ? »</em>
             </p>

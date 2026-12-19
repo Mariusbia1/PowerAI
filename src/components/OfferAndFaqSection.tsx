@@ -110,7 +110,7 @@ export function OfferAndFaqSection({ onOpenCheckout }: OfferAndFaqSectionProps) 
                 </span>
               </div>
 
-              {/* Price Hero Block — clean single-line FCFA display */}
+              {/* Price Hero Block (single-line FCFA display) */}
               <div className="mt-5 rounded-2xl border border-slate-200/90 bg-[#FAF9F7] px-5 py-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">

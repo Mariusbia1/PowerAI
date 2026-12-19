@@ -107,7 +107,7 @@ export function CheckoutModal({ isOpen, onClose }: CheckoutModalProps) {
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <p className="font-display text-sm font-bold text-slate-900">
-                    PowerAI — Formation PowerPoint
+                    PowerAI : Formation PowerPoint
                   </p>
                   <p className="mt-0.5 text-xs text-slate-600">
                     Présentations ultra-dynamiques aux images vivantes, directement dans PowerPoint.

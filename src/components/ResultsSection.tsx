@@ -43,7 +43,7 @@ export function ResultsSection() {
                 </h3>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
                   Transformez n’importe quel sujet en une présentation vivante, fluide et moderne qui
-                  surclasse immédiatement les diapositives classiques — directement dans votre
+                  surclasse immédiatement les diapositives classiques, directement dans votre
                   interface PowerPoint.
                 </p>
               </div>

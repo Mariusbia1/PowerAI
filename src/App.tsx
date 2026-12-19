@@ -181,7 +181,7 @@ export function App() {
             <span className="inline-flex h-6 w-6 items-center justify-center rounded-md bg-[#D94A27] text-[11px] font-extrabold text-white">
               P
             </span>
-            <span>PowerAI — Formation PowerPoint avec l’IA</span>
+            <span>PowerAI, Formation PowerPoint avec l’IA</span>
           </div>
           <p>
             Créez des présentations PowerPoint ultra-dynamiques avec des images vivantes.

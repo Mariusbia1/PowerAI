@@ -90,7 +90,7 @@ export function BeforeAfterSection() {
                 </p>
               </div>
 
-              {/* Segmented Toggle — always single-line */}
+              {/* Segmented Toggle (single-line) */}
               <div className="inline-flex shrink-0 self-start rounded-full border border-slate-200 bg-slate-100/90 p-1 sm:self-auto">
                 <button
                   type="button"
@@ -126,7 +126,7 @@ export function BeforeAfterSection() {
                     <div>
                       <div className="h-1.5 w-20 bg-slate-300" />
                       <h4 className="mt-3 text-base font-bold text-slate-700 sm:text-xl">
-                        Stratégie de croissance — T3
+                        Stratégie de croissance (T3)
                       </h4>
                       <ul className="mt-3.5 space-y-2 text-xs text-slate-500 sm:mt-4 sm:space-y-2.5 sm:text-sm">
                         <li>• Objectif principal : augmenter la visibilité du projet</li>
@@ -164,7 +164,7 @@ export function BeforeAfterSection() {
 
                     <div className="max-w-md">
                       <p className="text-[10px] font-semibold tracking-widest text-amber-300 uppercase sm:text-xs">
-                        Stratégie de croissance — T3
+                        Stratégie de croissance (T3)
                       </p>
                       <h4 className="font-display mt-1.5 text-lg leading-snug font-extrabold text-white sm:text-3xl sm:leading-tight">
                         Une vision claire qui capte la salle instantanément.

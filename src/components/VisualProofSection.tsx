@@ -231,7 +231,7 @@ export function VisualProofSection() {
                 <span className="inline-flex h-5 w-5 items-center justify-center rounded bg-[#D24726] text-[11px] font-extrabold text-white">
                   P
                 </span>
-                <span>Aperçu Diaporama PowerPoint — {lightboxItem.category}</span>
+                <span>Aperçu Diaporama PowerPoint : {lightboxItem.category}</span>
               </div>
               <button
                 type="button"
