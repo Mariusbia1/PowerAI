@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { Play, Sparkles, ArrowUpRight, Volume2, CheckCircle2 } from 'lucide-react'
+import { trackVideoPlay } from '../lib/metaPixel'
 
 interface VideoSectionProps {
   onOpenCheckout: () => void
@@ -51,7 +52,10 @@ export function VideoSection({ onOpenCheckout }: VideoSectionProps) {
                     playsInline
                     preload="metadata"
                     controls={hasStarted}
-                    onPlay={() => setHasStarted(true)}
+                    onPlay={() => {
+                      setHasStarted(true)
+                      trackVideoPlay()
+                    }}
                     className="h-full w-full object-cover"
                   >
                     Votre navigateur ne supporte pas la lecture vidéo.

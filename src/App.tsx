@@ -10,10 +10,9 @@ import { MechanismSection } from './components/MechanismSection'
 import { ResultsSection } from './components/ResultsSection'
 import { VisualProofSection } from './components/VisualProofSection'
 import { OfferAndFaqSection } from './components/OfferAndFaqSection'
-import { CheckoutModal } from './components/CheckoutModal'
+import { goToCheckout, trackViewContent } from './lib/metaPixel'
 
 export function App() {
-  const [checkoutOpen, setCheckoutOpen] = useState(false)
   const [showMobileBar, setShowMobileBar] = useState(false)
   const [offerInView, setOfferInView] = useState(false)
 
@@ -40,7 +39,11 @@ export function App() {
 
     const observer = new IntersectionObserver(
       (entries) => {
-        setOfferInView(entries[0]?.isIntersecting ?? false)
+        const isVisible = entries[0]?.isIntersecting ?? false
+        setOfferInView(isVisible)
+        if (isVisible) {
+          trackViewContent('offer_section')
+        }
       },
       { threshold: 0.15 },
     )
@@ -48,13 +51,12 @@ export function App() {
     return () => observer.disconnect()
   }, [])
 
-  const openCheckout = () => setCheckoutOpen(true)
-  const mobileBarVisible = showMobileBar && !offerInView && !checkoutOpen
+  const mobileBarVisible = showMobileBar && !offerInView
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#F8F7F4] text-[#0F172A]">
       {/* Architectural Floating Pill Header */}
-      <Navbar onOpenCheckout={openCheckout} />
+      <Navbar onOpenCheckout={() => goToCheckout('header')} />
 
       <main id="top">
         {/* SECTION 1: ACCROCHE (HERO) */}
@@ -115,7 +117,7 @@ export function App() {
               >
                 <button
                   type="button"
-                  onClick={openCheckout}
+                  onClick={() => goToCheckout('hero')}
                   className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#D94A27] to-[#EA653B] px-7 py-4 text-sm font-bold text-white shadow-[0_18px_45px_-12px_rgba(217,74,39,0.8)] ring-1 ring-white/15 transition hover:brightness-110 active:scale-[0.99] sm:w-auto sm:px-8 sm:text-base"
                 >
                   <span>Je veux découvrir la méthode</span>
@@ -154,19 +156,19 @@ export function App() {
 
             {/* Interactive Animated PowerPoint Stage */}
             <div className="mt-12 sm:mt-16">
-              <PowerPointLiveStage onOpenCheckout={openCheckout} />
+              <PowerPointLiveStage onOpenCheckout={() => goToCheckout('live_stage')} />
             </div>
           </div>
         </section>
 
         {/* SECTION 1B: PRÉSENTATION VIDÉO */}
-        <VideoSection onOpenCheckout={openCheckout} />
+        <VideoSection onOpenCheckout={() => goToCheckout('video_section')} />
 
         {/* SECTION 2: PROBLÈME & TENSION */}
         <BeforeAfterSection />
 
         {/* SECTION 3: MÉCANISME & CURIOSITÉ */}
-        <MechanismSection onOpenCheckout={openCheckout} />
+        <MechanismSection onOpenCheckout={() => goToCheckout('mechanism_section')} />
 
         {/* SECTION 4: RÉSULTATS ATTENDUS */}
         <ResultsSection />
@@ -175,7 +177,7 @@ export function App() {
         <VisualProofSection />
 
         {/* SECTION 6: OFFRE & ACTION + FAQ */}
-        <OfferAndFaqSection onOpenCheckout={openCheckout} />
+        <OfferAndFaqSection onOpenCheckout={() => goToCheckout('offer_card')} />
       </main>
 
       {/* Clean Footer */}
@@ -235,7 +237,7 @@ export function App() {
 
             <button
               type="button"
-              onClick={openCheckout}
+              onClick={() => goToCheckout('mobile_sticky_bar')}
               className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-[#D94A27] to-[#EA653B] px-4 py-2.5 text-xs font-bold text-white shadow-md ring-1 ring-white/15 active:scale-[0.98]"
             >
               <span>Découvrir</span>
@@ -244,9 +246,6 @@ export function App() {
           </div>
         </div>
       </div>
-
-      {/* Interactive End-to-End Checkout Modal */}
-      <CheckoutModal isOpen={checkoutOpen} onClose={() => setCheckoutOpen(false)} />
     </div>
   )
 }
