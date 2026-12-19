@@ -81,7 +81,7 @@ export function BeforeAfterSection() {
             data-aos-delay="120"
           >
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div>
+              <div className="min-w-0">
                 <h3 className="font-display text-lg font-bold text-slate-950">
                   Même message, impact opposé
                 </h3>
@@ -90,30 +90,30 @@ export function BeforeAfterSection() {
                 </p>
               </div>
 
-              {/* Segmented Toggle */}
-              <div className="grid grid-cols-2 rounded-full border border-slate-200 bg-slate-100/90 p-1 sm:inline-flex">
+              {/* Segmented Toggle — always single-line */}
+              <div className="inline-flex shrink-0 self-start rounded-full border border-slate-200 bg-slate-100/90 p-1 sm:self-auto">
                 <button
                   type="button"
                   onClick={() => setMode('before')}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition ${
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition ${
                     mode === 'before'
                       ? 'bg-white text-slate-900 shadow-sm'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  <XCircle className="h-3.5 w-3.5 text-slate-400" />
+                  <XCircle className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                   <span>Slide classique</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setMode('after')}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition ${
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition ${
                     mode === 'after'
                       ? 'bg-[#D94A27] text-white shadow-sm'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  <Sparkles className="h-3.5 w-3.5" />
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" />
                   <span>Slide vivante</span>
                 </button>
               </div>
