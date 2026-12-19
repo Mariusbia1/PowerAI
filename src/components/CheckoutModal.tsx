@@ -114,7 +114,9 @@ export function CheckoutModal({ isOpen, onClose }: CheckoutModalProps) {
                   </p>
                 </div>
                 <div className="shrink-0 text-right">
-                  <div className="font-display text-xl font-extrabold text-[#B7472A]">49 €</div>
+                  <div className="font-display text-lg font-extrabold whitespace-nowrap text-[#B7472A]">
+                    25 000 FCFA
+                  </div>
                   <div className="text-[11px] text-slate-500">Paiement unique</div>
                 </div>
               </div>
@@ -226,7 +228,7 @@ export function CheckoutModal({ isOpen, onClose }: CheckoutModalProps) {
               type="submit"
               className="group mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#D24726] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#D24726]/30 transition hover:bg-[#E05330]"
             >
-              <span>Valider et accéder à la méthode (49 €)</span>
+              <span>Valider et accéder (25 000 FCFA)</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </button>
 

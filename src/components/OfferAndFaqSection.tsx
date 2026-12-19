@@ -110,19 +110,26 @@ export function OfferAndFaqSection({ onOpenCheckout }: OfferAndFaqSectionProps) 
                 </span>
               </div>
 
-              {/* Price Hero Block */}
-              <div className="mt-6 rounded-2xl border border-slate-200/90 bg-[#FAF9F7] px-5 py-4">
-                <div className="flex items-baseline justify-between gap-2">
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="font-display text-5xl font-extrabold tracking-tight text-slate-950">
-                      49 €
-                    </span>
-                    <span className="text-xs font-semibold text-slate-500 uppercase">TTC</span>
-                  </div>
-                  <span className="rounded-full bg-[#FDF2EE] px-2.5 py-1 text-[11px] font-bold text-[#B7472A]">
+              {/* Price Hero Block — clean single-line FCFA display */}
+              <div className="mt-5 rounded-2xl border border-slate-200/90 bg-[#FAF9F7] px-5 py-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase">
+                    Tarif unique
+                  </span>
+                  <span className="rounded-full bg-[#FDF2EE] px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap text-[#B7472A]">
                     Paiement unique
                   </span>
                 </div>
+
+                <div className="mt-2 flex items-baseline gap-2 whitespace-nowrap">
+                  <span className="font-display text-4xl font-extrabold tracking-tight text-slate-950 sm:text-[2.6rem]">
+                    25 000
+                  </span>
+                  <span className="font-display text-lg font-extrabold tracking-tight text-[#C2410C]">
+                    FCFA
+                  </span>
+                </div>
+
                 <p className="mt-1.5 text-xs text-slate-500">
                   Aucun abonnement • Accès à vie à la méthode
                 </p>
@@ -143,10 +150,10 @@ export function OfferAndFaqSection({ onOpenCheckout }: OfferAndFaqSectionProps) 
               <button
                 type="button"
                 onClick={onOpenCheckout}
-                className="group mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#D94A27] to-[#EA653B] px-6 py-4 text-sm font-bold text-white shadow-[0_14px_34px_-8px_rgba(217,74,39,0.65)] transition hover:brightness-110 active:scale-[0.99] sm:text-[15px]"
+                className="group mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#D94A27] to-[#EA653B] px-5 py-3.5 text-[13px] font-bold whitespace-nowrap text-white shadow-[0_14px_34px_-8px_rgba(217,74,39,0.65)] transition hover:brightness-110 active:scale-[0.99] sm:text-sm"
               >
                 <span>Je veux découvrir la méthode</span>
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
 
               <div className="mt-4 flex items-center justify-center gap-3 text-[11px] font-medium text-slate-500">
