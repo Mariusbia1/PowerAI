@@ -1,5 +1,5 @@
 export const META_PIXEL_ID = '1512385756698986'
-export const SASPAY_CHECKOUT_URL = 'https://link.saspay.me/r2amgesqbly'
+export const SASPAY_CHECKOUT_URL = 'https://digistoe.mychariow.shop/prd_ro8uu48c/checkout'
 
 type FbqCommand = 'init' | 'track' | 'trackCustom'
 
